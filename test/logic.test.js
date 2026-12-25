@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {filterRoster} from '../src/filterRoster.js';
+import {damage,teamAnalysis} from '../src/typeChart.js';
+const roster=[{id:1,name:'bulbasaur',types:['grass','poison'],stats:[45,49,49,65,65,45]},{id:4,name:'charmander',types:['fire'],stats:[39,52,43,60,50,65]},{id:7,name:'squirtle',types:['water'],stats:[44,48,65,50,64,43]}];
+const ids=records=>records.map(p=>p.id);
+test('squ and Water match Squirtle',()=>assert.deepEqual(ids(filterRoster(roster,'squ','Water')),[7]));
+test('squ and Fire have no match',()=>assert.deepEqual(ids(filterRoster(roster,'squ','Fire')),[]));
+test('search ignores spaces and capital letters',()=>assert.deepEqual(ids(filterRoster(roster,' SQU ','All')),[7]));
+test('blank search and All show full roster',()=>assert.deepEqual(ids(filterRoster(roster,'','All')),[1,4,7]));
+test('numeric search',()=>assert.deepEqual(ids(filterRoster(roster,'#7','all')),[7]));
+test('dual types multiply including immunity',()=>{assert.equal(damage('ice',['grass','flying']),4);assert.equal(damage('fire',['water','dragon']),.25);assert.equal(damage('electric',['water','ground']),0);});
+test('team coverage equals own type strengths',()=>{const value=teamAnalysis([roster[2]]);assert.deepEqual(value.coverage,['fire','ground','rock']);assert.equal(value.average,314);});
