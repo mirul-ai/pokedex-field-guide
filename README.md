@@ -53,4 +53,4 @@ Open the actual preview address printed in your terminal. See RELEASE-CHECKS.md 
 4. Deploy. Replace the placeholder below with your production URL and push the updated README.
 5. Run the release checklist against that address before submitting to the CodingBN portal.
 
-Live URL: **[Replace with your actual Vercel URL after deployment]**
+Live URL: (https://pokedex-field-guide-codingbn.vercel.app/)
